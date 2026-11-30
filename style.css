@@ -136,6 +136,22 @@ body {
   overflow-wrap: anywhere;
 }
 
+@media (min-width: 680px) {
+  .container {
+    max-width: 760px;
+  }
+
+  #fortuneDetails:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: 24px;
+  }
+
+  .fortune-comment {
+    grid-column: 1 / -1;
+  }
+}
+
 .draw-button {
   width: 100%;
   min-height: 52px;
