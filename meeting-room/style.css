@@ -1,0 +1,48 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f1f5f8; color: #172f46; font: 1rem/1.6 system-ui, sans-serif }
+.wrap { width: min(1100px, 92%); margin: auto }
+header { background: #133652; color: white; padding: 20px 0 }
+header .wrap, .filters { display: flex; align-items: center; gap: 14px }
+header .wrap { justify-content: space-between }
+small { color: #ace5dc; font-weight: bold }
+h1 { margin: 0; font-size: 1.8rem }
+h2 { margin: 0 0 14px; font-size: 1.2rem }
+h2 span { margin-left: 8px; color: #486075; font-size: .94rem; font-weight: 500 }
+.note { color: #40596c; font-size: .91rem }
+section, dialog { background: white; border: 1px solid #d1dde5; border-radius: 14px; padding: clamp(16px, 2vw, 26px) }
+#request, .columns { display: grid; gap: 16px; align-items: end }
+#request { grid-template-columns: 1fr 1.35fr 1fr 1fr 1fr }
+.columns { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; padding-bottom: 40px }
+label { display: grid; gap: 4px; font-size: .88rem; font-weight: 600; min-width: 0 }
+select, button { font: inherit; font-size: 1rem; background: white; min-height: 44px; border-radius: 7px; cursor: pointer }
+select { width: 100%; min-width: 0; color: inherit; padding: 6px; border: 1px solid #8499a8 }
+button { padding: 8px 18px; border: 1px solid #236578; color: #124c62; font-weight: 600 }
+button:hover { background: #e0f1fa }
+.primary, #staff button { background: #00695f; color: white; border-color: transparent }
+.primary:hover, #staff button:hover { background: #004940 }
+:focus-visible { outline: 3px solid #be5900; outline-offset: 3px }
+#message { margin: 18px 0 0; background: #eff6fb; padding: 12px; border-left: 4px solid #37739c }
+.filters { margin: 22px 0; flex-wrap: wrap }
+.filters label { display: flex; align-items: center; white-space: nowrap; gap: 10px }
+ul { padding: 0; margin: 0; list-style: none }
+li { border-top: 1px solid #d8e2ea; padding-top: 16px; font-variant-numeric: tabular-nums }
+li + li { margin-top: 16px }
+li p { margin: 10px 0 }
+li span { display: inline-block; margin-left: 12px; padding: 3px 10px; border-radius: 6px; font-weight: bold; font-size: .9rem; background: #edf0f4; color: #495863 }
+[data-state="予約確定"] { color: #005b50; background: #d8f4eb }
+[data-state="申請中"] { color: #754300; background: #fff0ca }
+.warning { color: #9d301a; font-weight: 600 }
+dialog::backdrop { background: #102e48a6 }
+#accept { background: #a22b20; color: white }
+@media (max-width: 800px) {
+  .columns { grid-template-columns: 1fr }
+  #request { grid-template-columns: 1fr 1.3fr; gap: 12px }
+  .primary { grid-column: 1/-1 }
+  .filters { display: grid; grid-template-columns: 1fr 1.3fr }
+  .filters strong { grid-column: 1/-1 }
+  .filters label { display: grid; gap: 4px }
+}
+@media (max-width: 365px) {
+  #request, .filters { grid-template-columns: 1fr }
+}
+@media (max-width: 480px) { .note { text-wrap: balance } }
