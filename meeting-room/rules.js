@@ -32,8 +32,6 @@ function createDesk() {
   function approve(id) {
     const row = rows.find(item => item.id === id);
     if (row?.state !== "申請中") return "申請中の受付番号を選んでください。";
-    const taken = conflict(row);
-    if (taken) return "受付番号 " + taken.id + " が先に確定したため、承認できません。";
     row.state = "予約確定";
     return "";
   }
