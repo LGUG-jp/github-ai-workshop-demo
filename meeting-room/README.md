@@ -1,5 +1,7 @@
 # 会議室予約の実習
 
+[実習用の固定版と比較手順・検証記録](VERSIONS.md)
+
 [第4〜6回の進め方](https://github.com/LGUG-jp/github-ai-workshop/issues/33) ／ [初期仕様 #13](https://github.com/LGUG-jp/github-ai-workshop-demo/issues/13)
 
 申請した人はいつ会議室を使えるでしょうか。利用者と職員の一覧で同じ受付番号を追い、承認の前後を比べます。マージ後はこの文書を仕様の正本とします。
