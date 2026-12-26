@@ -27,6 +27,14 @@ function line(parent, tag, text) {
   return child;
 }
 
+function guidance(row) {
+  if (row?.state !== "申請中") return "";
+  const other = desk.conflict(row);
+  if (!other) return "職員の承認を待ってください。";
+  return "受付番号 " + other.id + " の確定枠と重なっています。別の時間を希望する場合は、" +
+    row.id + " を取り消し、時間を変えて再申請してください。";
+}
+
 function render() {
   const visible = desk.list().filter(row =>
     (!get("byRoom").value || row.room === get("byRoom").value) &&
@@ -42,8 +50,8 @@ function render() {
       line(item, "span", statusText(row)).dataset.state = row.state;
       line(item, "p", "会議室 " + row.room + "　" + row.day + "　" + row.start + "〜" + row.end);
       if (row.state === "申請中") {
-        const other = desk.conflict(row);
-        if (other) line(item, "p", "受付番号 " + other.id + " の確定枠と重なっています。").className = "warning";
+        const hint = line(item, "p", guidance(row));
+        if (desk.conflict(row)) hint.className = "warning";
       }
       const approve = role === "staff";
       if (approve ? row.state !== "申請中" : row.state === "取消済み") continue;
@@ -63,7 +71,7 @@ function finish(id, error) {
   render();
   const message = get("message");
   const row = desk.list().find(item => item.id === id);
-  message.textContent = (row ? "受付番号 " + id + "・" + statusText(row) + "　" : "") + error;
+  message.textContent = (row ? "受付番号 " + id + "・" + statusText(row) + "　" : "") + (guidance(row) || error);
   message.classList.toggle("warning", Boolean(error));
   message.focus();
 }
