@@ -1,24 +1,33 @@
 # GitHub × AI 勉強会の実習アプリ
 
-| 対象 | 手元で開くファイル | GitHub Pages |
-|---|---|---|
-| 基礎編（第1〜3回） | [おみくじ](index.html) | [従来の公開ページ](https://lgug-jp.github.io/github-ai-workshop-demo/) |
-| 発展編（第4〜6回） | [会議室予約](meeting-room/index.html) | [正常版の公開予定先](https://lgug-jp.github.io/github-ai-workshop-demo/meeting-room/)（mainへの反映・配信後） |
+[教材ポータル](https://lgug-jp.github.io/github-ai-workshop/)の全6回で使うアプリです。画面を試すだけなら、GitHub Pages のリンクを開いてください。
 
-ダウンロードしたZIPを展開し、該当するHTMLをブラウザで開きます。どちらもビルド不要です。
-発展編は架空データ・1画面内の模擬操作・再読み込みで初期化という条件で、申請と承認の違いを確かめます。[仕様と実習手順](meeting-room/README.md)を参照してください。
-[発展編の開始版A・比較用B・修正版Cと検証結果](meeting-room/VERSIONS.md)
+| 対象 | GitHub Pages | ZIPを展開した後に開くファイル |
+|---|---|---|
+| 基礎編（第1〜3回） | [おみくじを試す](https://lgug-jp.github.io/github-ai-workshop-demo/) | `index.html` |
+| 発展編（第4〜6回） | [会議室予約を試す](https://lgug-jp.github.io/github-ai-workshop-demo/meeting-room/) | `meeting-room/index.html` |
+
+どちらもブラウザで動きます。手元で開くときは、フォルダの構成を保ってください。
 
 見学はFork不要です。変更を試すときは自分のForkや手元のコピーで作業し、元のリポジトリに練習用PRを送らないでください。公開Forkではファイル、変更履歴、Issue、PRが第三者に見えます。実際の業務情報、個人情報、認証情報は入力・記録しないでください。
 
+## 発展編の会議室予約
+
+初期値のまま「申請する」を押し、利用者と職員の一覧で受付番号 042 を探します。
+職員が承認するまで予約は確定しません。架空の申請と承認を1画面で試せます。再読み込みで初期状態に戻ります。
+
+公開画面だけでは、実習で比べる版の違いは分かりません。
+[比較手順と各版のZIP](meeting-room/VERSIONS.md)から、使う版を別々のフォルダに展開してください。
+
+- 第4回：開始版 A で、申請後の案内をどう改善するか考えます。
+- 第5回：レビュー用 B と修正版 C で、時間が重なる二組を承認したときの結果を比べます。B は二重予約が起きる実習専用の版です。
+- 第6回：[仕様と確認項目](meeting-room/README.md)を読み、申請時に枠を仮押さえする提案と現行の動作を分けて後任に伝えます。
+
 ## 基礎編のおみくじ
 
-
-### 🚀 アプリを使ってみる
-
-**[おみくじアプリを開く](https://lgug-jp.github.io/github-ai-workshop-demo/)**
-
-インストール不要で、ブラウザからすぐにお試しいただけます。
+第1回の実演で扱う色分けは公開画面に反映済みです。
+第2回は抽選結果が決まった時刻を表示する改善案をまとめ、第3回は自分の Fork で実装します。
+[実習カード](https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md)で、抽選前・結果の表示後・再抽選時の確認条件を読んでください。
 
 ### アプリの概要
 
@@ -45,8 +54,6 @@
 2. フォルダ内の `index.html` を、ブラウザ（Chrome、Edge、Safari など）で直接開きます。
 3. 「おみくじを引く」ボタンを押して、演出後に結果と補足情報が表示されることを確認します。
 4. 「もう一度引く」で再抽選します。
-
-GitHub Pages でも、同じ HTML、CSS、JavaScript をそのまま静的ページとして配信できます。
 
 ## 研修で使用する基本用語
 
